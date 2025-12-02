@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panyiming 14Ala Portfolio</title>
+    
+    <style>
+        /* ---------------------------------- */
+        /* 1. 基础设定 */
+        /* ---------------------------------- */
+        :root {
+            --bg-color: #000000;       
+            --content-width: 1300px;   
+            --red-color: #FF0000;      
+            --color-dark-red: #8B0000; 
+            --text-white: #FFFFFF;
+            --text-gray: #A0A0A0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Inter', sans-serif;
+            color: #F0F0F0;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            padding-bottom: 50px; 
+            overflow-x: hidden; 
+        }
+
+        .content-block {
+            width: 100%;
+            max-width: var(--content-width); 
+        }
+        
+        /* ---------------------------------- */
+        /* 2. 顶部主视觉 (Header) */
+        /* ---------------------------------- */
+        .header-box {
+            width: 100%;
+            height: 60vh; 
+            background-color: #111111; 
+            position: relative; 
+            overflow: hidden; 
+            margin-bottom: 0; 
+        }
+        
+        .header-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1; 
+        }
+
+        .header-text-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.4); 
+        }
+        
+        .header-title { color: var(--text-white); font-size: 4rem; margin-bottom: 5px; font-weight: 800; z-index: 3; } 
+        .header-sub { color: var(--text-gray); font-size: 1.5rem; font-weight: 300; z-index: 3; }
+        
+        /* ---------------------------------- */
+        /* 3. 中间红条 (Intro Bar) */
+        /* ---------------------------------- */
+        .intro-bar {
+            background-color: var(--red-color);
+            width: 100%;
+            padding: 15px 40px;
+            color: var(--text-white);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin-top: 0;
+            margin-bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .intro-bar small {
+            font-size: 0.75rem; 
+            opacity: 0.8;       
+            margin-top: 5px;    
+            font-weight: 400;   
+            letter-spacing: 0.5px;
+            text-transform: none; 
+        }
+
+        /* ---------------------------------- */
+        /* 4. 作品网格 (Grid) - 混合布局 */
+        /* ---------------------------------- */
+        
+        /* 容器 1: 1-2 号作品 (2 列横版) */
+        .grid-wide {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            width: 100%;
+            overflow: hidden; 
+        }
+        .grid-wide .project-card { 
+            aspect-ratio: 16/10; /* 横版比例 */
+        }
+        
+        /* 容器 2: 3-6 号作品 (4 列竖版) */
+        .grid-narrow-row-1 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr; /* 四列 */
+            gap: 0;
+            width: 100%;
+            overflow: hidden; 
+        }
+        
+        /* 容器 3: 7-9 号作品 (3 列竖版) */
+        .grid-narrow-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; /* 三列 */
+            gap: 0;
+            width: 100%;
+            overflow: hidden; 
+        }
+
+        .grid-narrow-row-1 .project-card, 
+        .grid-narrow-row-2 .project-card { 
+            aspect-ratio: 3/4; /* 竖版比例 */
+        }
+
+
+        /* 通用卡片样式 */
+        .project-card {
+            position: relative;
+            background-color: #111;
+            overflow: hidden;
+            border: 1px solid #000;
+            z-index: 1; 
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+            text-decoration: none; 
+            color: inherit;
+            cursor: pointer; 
+            display: block; 
+        }
+
+        .card-media {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.3s;
+            opacity: 1;
+        }
+        
+        .project-card:hover .card-media { opacity: 0.6; }
+        .project-card:hover {
+            transform: scale(1.03); 
+            z-index: 10; 
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.8); 
+        }
+        
+        .card-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            pointer-events: none; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            z-index: 3; 
+        }
+
+        .card-title { font-size: 1.4rem; color: #fff; font-weight: 400; }
+        .card-sub { font-size: 0.9rem; color: #ddd; margin-top: 5px; } 
+
+        /* ---------------------------------- */
+        /* 5. 分隔块样式 */
+        /* ---------------------------------- */
+        .section-divider-block {
+            width: 100%;
+            max-width: 900px; 
+            margin: 50px auto 40px auto; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .divider-line {
+            flex-grow: 1; 
+            height: 3px; 
+            background-color: var(--red-color);
+            max-width: 25%; 
+        }
+
+        .divider-title {
+            color: var(--text-white);
+            font-size: 1.5rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            white-space: nowrap; 
+        }
+        
+        /* ---------------------------------- */
+        /* 6. 底部 (Footer) 样式 */
+        /* ---------------------------------- */
+        .footer-box {
+            background-color: var(--red-color);
+            width: 100%; 
+            padding: 40px 40px; 
+            margin-top: 50px;
+            color: #fff;
+            
+            /* 恢复 Flex 布局，使其内容左右对齐 */
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .footer-left { font-weight: bold; font-size: 0.9rem; }
+        .footer-right { text-align: right; }
+        .logo-text { font-size: 2rem; font-weight: 800; line-height: 1; margin-bottom: 10px; }
+        .copyright { font-size: 0.7rem; opacity: 0.8; }
+        
+        
+        /* ---------------------------------- */
+        /* 7. 详情浮层 (DETAIL OVERLAY) 样式 (作品2的定制样式) */
+        /* ---------------------------------- */
+        #detail-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            overflow-y: scroll;
+            z-index: 9999;
+            opacity: 0; 
+            visibility: hidden;
+            transition: opacity 0.4s ease-in-out; 
+        }
+        
+        #detail-overlay.is-active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #detail-content-area {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 100px 20px; 
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 40px 0 30px 0;
+            color: var(--red-color);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        /* 作品 2 详情页内表格样式 (保持不变) */
+        .section-divider {
+            border: 0;
+            border-top: 1px solid var(--red-color);
+            margin: 30px 0;
+            opacity: 0.5;
+        }
+        .lookbook-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+            font-size: 1rem;
+            border: none; 
+        }
+        .lookbook-table th, .lookbook-table td {
+            padding: 15px 0; 
+            text-align: left;
+            border-bottom: 1px solid #222; 
+        }
+        .lookbook-table th {
+            background-color: transparent; 
+            color: var(--text-gray); 
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 30%; 
+        }
+        .lookbook-table td {
+            color: var(--text-white); 
+            font-weight: 400;
+        }
+
+        .detail-section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: var(--red-color); 
+        }
+        .description-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-gray);
+            max-width: 900px;
+        }
+        .highlight-list {
+            list-style-type: none; 
+            padding-left: 0; 
+            margin-top: 15px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-white);
+        }
+        .highlight-list li {
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+        .highlight-list li::before {
+            content: "—"; 
+            color: var(--red-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            /* 手机端所有作品统一为单列，且为横版比例 */
+            .grid-wide, .grid-narrow-row-1, .grid-narrow-row-2 { grid-template-columns: 1fr; } 
+            .grid-wide .project-card, .grid-narrow-row-1 .project-card, .grid-narrow-row-2 .project-card { aspect-ratio: 16/10; } 
+
+            .section-divider-block {
+                margin: 30px auto 25px auto;
+                gap: 10px;
+            }
+            .divider-title {
+                font-size: 1.1rem;
+                letter-spacing: 1px;
+            }
+            
+            /* 恢复移动端页脚对齐方式 */
+            .footer-box { flex-direction: column; align-items: center; text-align: center; padding: 40px 20px; }
+            .footer-right { text-align: center; margin-top: 20px; }
+            .intro-bar { text-align: center; align-items: center; }
+            .detail-title-h1 { font-size: 2rem; }
+            .detail-meta { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="content-block">
+        
+        <header class="header-box">
+            
+            <video 
+                class="header-video"
+                src="https://raw.githubusercontent.com/1650789956pym-boop/gg/main/069f377067af72c096646845e4cfcf79.MP4" 
+                autoplay loop muted playsinline>
+            </video>
+
+            <div class="header-text-overlay">
+                <h1 class="header-title">Panyiming</h1>
+                <p class="header-sub">14Ala Portfolio</p>
+            </div>
+            
+        </header>
+
+        <div class="intro-bar">
+            <strong>摄影师/个人导演/平面设计师/DJ</strong>
+            <small>Photographer / Personal Director / Graphic Designer / DJ</small>
+        </div>
+        
+        <div class="grid-wide">
+            
+            <a href="#" class="project-card" data-project="1">
+                <video 
+                    class="card-media"
+                    src="https://raw.githubusercontent.com/1650789956pym-boop/gg/main/11%E6%9C%8827%E6%97%A5(1).mov" 
+                    autoplay loop muted playsinline>
+                </video>
+                <div class="card-info">
+                    <h3 class="card-title"></h3>
+                    <p class="card-sub"></p>
+                </div>
+            </a>
+            
+            <a href="#" class="project-card" data-project="2">
+                 <video 
+                    class="card-media"
+                    src="https://raw.githubusercontent.com/1650789956pym-boop/gg/main/11%E6%9C%8827%E6%97%A5.mov" 
+                    autoplay loop muted playsinline>
+                </video>
+                <div class="card-info">
+                    <h3 class="card-title"></h3>
+                    <p class="card-sub"></p>
+                </div>
+            </a>
+            
+        </div>
+        
+        <div class="section-divider-block">
+            <div class="divider-line"></div>
+            <h2 class="divider-title">SELECTED LOOKBOOK</h2>
+            <div class="divider-line"></div>
+        </div>
+        
+        <div class="grid-narrow-row-1">
+            
+            <a href="#" class="project-card" data-project="3">
+                <video 
+                    class="card-media"
+                    src="https://raw.githubusercontent.com/1650789956pym-boop/zp1/main/%E4%BD%9C%E5%93%81.mov"
+                    autoplay loop muted playsinline>
+                </video>
+                <div class="card-info">
+                    <h3 class="card-title"></h3>
+                    <p class="card-sub"></p> 
+                </div>
+            </a>
+            
+            <a href="#" class="project-card" data-project="4">
+                <video 
+                    class="card-media"
+                    src="https://raw.githubusercontent.com/1650789956pym-boop/zp1/main/zp2.mov"
+                    autoplay loop muted playsinline>
+                </video>
+                <div class="card-info">
+                    <h3 class="card-title"></h3>
+                    <p class="card-sub"></p>
+                </div>
+            </a>
+
+            <a href="#" class="project-card" data-project="5">
+                <video 
+                    class="card-media"
+                    src="https://raw.githubusercontent.com/1650789956pym-boop/zp1/main/%E6%9C%8D%E8%A3%85Lookbook%E7%85%A7%E7%89%87.mp4"
+                    autoplay loop muted playsinline>
+                </video>
+                <div class="card-info">
+                    <h3 class="card-title"></h3>
+                    <p class="card-sub"></p>
+                </div>
+            </a>
+
+            <a href="#" class="project-card" data-project="6">
+                <video 
+                    class="card-media"
+                    src="https://github.com/1650789956pym-boop/11/raw/refs/heads/main/zp3.mov"
+                    autoplay loop muted playsinline>
+                </video>
+                <div class="card-info">
+                    <h3 class="card-title"></h3>
+                    <p class="card-sub"></p>
+                </div>
+            </a>
+            
+        </div>
+        
+        <div class="grid-narrow-row-2">
+            
+            <a href="#" class="project-card" data-project="7">
+                <video 
+                    class="card-media"
+                    src="https://github.com/1650789956pym-boop/11/raw/refs/heads/main/zp4.mov"
+                    autoplay loop muted playsinline>
+                </video>
+                <div class="card-info">
+                    <h3 class="card-title"></h3>
+                    <p class="card-sub"></p>
+                </div>
+            </a>
+
+            <a href="#" class="project-card" data-project="8">
+                <video 
+                    class="card-media"
+                    src="https://github.com/1650789956pym-boop/11/raw/refs/heads/main/zp5.mov"
+                    autoplay loop muted playsinline>
+                </video>
+                <div class="card-info">
+                    <h3 class="card-title"></h3>
+                    <p class="card-sub"></p>
+                </div>
+            </a>
+
+            <a href="#" class="project-card" data-project="9">
+                <video 
+                    class="card-media"
+                    src="https://github.com/1650789956pym-boop/11/raw/refs/heads/main/zp6.mov"
+                    autoplay loop muted playsinline>
+                </video>
+                <div class="card-info">
+                    <h3 class="card-title"></h3>
+                    <p class="card-sub"></p>
+                </div>
+            </a>
+
+        </div>
+
+    </main>
+
+    <div class="content-block">
+        <footer class="footer-box">
+            <div class="footer-left">
+                FOLLOW US ON INSTAGRAM
+            </div>
+            <div class="footer-right">
+                <div class="logo-text">EYESoul®</div>
+                <div class="copyright">EYESoul® ALL RIGHTS RESERVED</div>
+            </div>
+        </footer>
+    </div>
+    
+    <div id="detail-overlay">
+        <div id="detail-content-area">
+            
+            <span class="back-link" onclick="closeDetail()">
+                &lt; RETURN TO PORTFOLIO
+            </span>
+
+            <header>
+                <h1 id="detail-h1" class="detail-title-h1">作品名称加载中...</h1>
+                <p id="detail-meta" class="detail-meta">元信息加载中...</p>
+            </header>
+
+            <section class="detail-content">
+                
+                <div id="detail-media-container">
+                    </div>
+                
+                <div id="detail-text-description" class="detail-text">
+                    </div>
+
+            </section>
+            
+            <div class="footer-box">
+                <div class="footer-left">
+                    FOLLOW US ON INSTAGRAM
+                </div>
+                <div class="footer-right">
+                    <div class="logo-text">EYESoul®</div>
+                    <div class="copyright">EYESoul® ALL RIGHTS RESERVED</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ----------------------------------
+        // 作品数据存储 (作品 1 的子界面详情已清空)
+        // ----------------------------------
+        const projectsData = {
+            '1': {}, // 作品 1 子界面详情已移除
+            '2': {
+                title: 'SUSI SOMOS - ROMANTIC DIALOGUE | 视觉策划',
+                meta: '珠宝配饰品牌 Lookbook / 2023年 / 导演：Panyiming',
+                media: `<video width="100%" height="auto" autoplay loop muted playsinline src="https://raw.githubusercontent.com/1650789956pym-boop/gg/main/11%E6%9C%8827%E6%97%A5.mov"></video>`,
+                description: `
+                    <style>
+                        /* 新增分隔线样式 */
+                        .section-divider {
+                            border: 0;
+                            border-top: 1px solid var(--red-color);
+                            margin: 30px 0;
+                            opacity: 0.5;
+                        }
+                        
+                        .lookbook-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 40px;
+                            font-size: 1rem;
+                            /* 移除外边框，只保留内部和底部边框，增加高级感 */
+                            border: none; 
+                        }
+                        .lookbook-table th, .lookbook-table td {
+                            padding: 15px 0; /* 减少垂直内边距 */
+                            text-align: left;
+                            border-bottom: 1px solid #222; /* 使用更细、更暗的线条 */
+                        }
+                        .lookbook-table th {
+                            background-color: transparent; /* 去除背景色 */
+                            color: var(--text-gray); /* 标题使用更柔和的颜色 */
+                            font-weight: 500;
+                            text-transform: uppercase;
+                            letter-spacing: 1px;
+                            width: 30%; /* 调整左侧标题宽度 */
+                        }
+                        .lookbook-table td {
+                            color: var(--text-white); /* 内容使用白色 */
+                            font-weight: 400;
+                        }
+
+                        .detail-section-title {
+                            font-size: 1.8rem;
+                            font-weight: 700;
+                            margin-top: 30px;
+                            margin-bottom: 15px;
+                            color: var(--red-color); /* 章节标题使用红色 */
+                        }
+                        .description-text {
+                            font-size: 1.1rem;
+                            line-height: 1.8;
+                            margin-bottom: 20px;
+                            color: var(--text-gray);
+                            max-width: 900px;
+                        }
+                        .highlight-list {
+                            list-style-type: none; 
+                            padding-left: 0; 
+                            margin-top: 15px;
+                            font-size: 1.1rem;
+                            line-height: 1.8;
+                            color: var(--text-white);
+                        }
+                        .highlight-list li {
+                            margin-bottom: 8px;
+                            padding-left: 15px;
+                            position: relative;
+                        }
+                        /* 替换星号为更精致的红色圆点或方块 */
+                        .highlight-list li::before {
+                            content: "—"; /* 使用短横线替代星号，更简洁 */
+                            color: var(--red-color);
+                            font-weight: bold;
+                            position: absolute;
+                            left: 0;
+                        }
+                    </style>
+
+                    <p class="description-text">
+                        此项目是为珠宝配饰品牌 **SUSI SOMOS** 打造的沉浸式 Lookbook 视觉策划。我们通过高度概念化的空间设计和戏剧性的道具使用，将产品展示提升至艺术哲学的层面
+                    </p>
+
+                    <hr class="section-divider">
+                    
+                    <h4 class="detail-section-title">项目概览 (Project Overview)</h4>
+                    <table class="lookbook-table">
+                        <tr>
+                            <th>客户 CLIENT</th>
+                            <td>SUSI SOMOS (珠宝配饰品牌)</td>
+                        </tr>
+                        <tr>
+                            <th>项目类型 TYPE</th>
+                            <td>品牌概念短片 / 动态 Lookbook</td>
+                        </tr>
+                        <tr>
+                            <th>核心主题 THEME</th>
+                            <td>浪漫对话与自我探索 (Romantic Dialogue & Self-Exploration)</td>
+                        </tr>
+                        <tr>
+                            <th>目的 OBJECTIVE</th>
+                            <td>塑造品牌独立、前卫、思辨的高级形象</td>
+                        </tr>
+                    </table>
+                    
+                    <hr class="section-divider">
+
+                    <h4 class="detail-section-title">核心概念与主题 (Core Concept & Theme)</h4>
+                    <table class="lookbook-table">
+                        <tr>
+                            <th>Dialogue 定义</th>
+                            <td>并非人际交流，而是个体与内心、潜意识、以及社会规范之间的复杂对话</td>
+                        </tr>
+                        <tr>
+                            <th>视觉主题 VISON</th>
+                            <td>矛盾与平衡：运用对立元素（黑与白、柔软与坚硬、集体与孤立）体现个体在寻求自我认同中的复杂性</td>
+                        </tr>
+                        <tr>
+                            <th>时尚解读 FASHION</th>
+                            <td>中性化和解构主义：廓形西装与饰品混搭，模糊性别界限，挑战既定规则</td>
+                        </tr>
+                    </table>
+                    
+                    <hr class="section-divider">
+
+                    <h4 class="detail-section-title">视觉执行方案 (Visual Execution)</h4>
+                    <table class="lookbook-table">
+                        <tr>
+                            <th>主场景 SET</th>
+                            <td>纯白极简空间，高亮均匀柔和白光</td>
+                        </tr>
+                        <tr>
+                            <th>道具象征 (黑椅) PROP</th>
+                            <td>12 张黑色餐椅围成正圆，象征社会结构、集体规则；主角的孤立状态则强调精神疏离感</td>
+                        </tr>
+                        <tr>
+                            <th>道具象征 (溜冰鞋) PROP</th>
+                            <td>红色/粉色溜冰鞋绑于椅子上，代表束缚与解放、童真与成人世界的反叛</td>
+                        </tr>
+                        <tr>
+                            <th>特写聚焦 FOCUS</th>
+                            <td>大量近景集中在手部、耳朵和颈部，通过高光对比和锐利感，极致展现金属饰品的细节和光泽</td>
+                        </tr>
+                    </table>
+                    
+                    <hr class="section-divider">
+
+                    <h4 class="detail-section-title">总结与亮点 (Conclusion & Highlights)</h4>
+                    <p class="description-text">
+                        此项目成功将产品展示提升为具有深刻艺术内涵的叙事作品。策划亮点包括：
+                        <ul class="highlight-list">
+                            <li>强大的艺术性：场景和道具的抽象运用（黑圆圈、仪式化的倒茶），使短片具有超现实的艺术感</li>
+                            <li>高效的品牌塑造：短片成功将品牌形象定义为思辨、独立、具有反叛精神的高级配饰品牌</li>
+                            <li>高质量的画面处理：黑白主调和高光对比的使用，确保了珠宝产品在视觉上的极致表现力</li>
+                        </ul>
+                    </p>
+                `,
+                extraMedia: []
+            },
+            // --- 竖版作品集 (子界面和名字已移除) ---
+            '3': {}, 
+            '4': {},
+            '5': {},
+            '6': {},
+            '7': {},
+            '8': {},
+            '9': {}
+        };
+
+        const overlay = document.getElementById('detail-overlay');
+        const mediaContainer = document.getElementById('detail-media-container');
+        const textDescription = document.getElementById('detail-text-description');
+        const h1 = document.getElementById('detail-h1');
+        const meta = document.getElementById('detail-meta');
+
+        // 绑定所有卡片的点击事件
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                e.preventDefault(); 
+                
+                const projectId = this.getAttribute('data-project');
+                showDetail(projectId);
+            });
+        });
+
+        // 显示详情浮层并加载内容
+        function showDetail(projectId) {
+            const project = projectsData[projectId];
+            
+            // --- 处理无内容的作品（1, 3-9） ---
+            if (Object.keys(project).length === 0) {
+                 // 如果作品数据为空，阻止打开并提示
+                 alert('该作品暂无详细介绍。');
+                 return; // 停止执行
+            }
+            
+            // 1. 加载数据
+            h1.textContent = project.title;
+            meta.textContent = project.meta;
+            textDescription.innerHTML = project.description;
+            mediaContainer.innerHTML = project.media; 
+            
+            // 2. 加载额外媒体 (如果有)
+            if (project.extraMedia && project.extraMedia.length > 0) {
+                 mediaContainer.innerHTML += project.extraMedia.join('');
+            }
+            
+            // 3. 显示浮层
+            overlay.classList.add('is-active');
+            
+            // 4. 禁用主页滚动 
+            document.body.style.overflow = 'hidden';
+
+            // 5. 滚动到浮层顶部
+            overlay.scrollTo(0, 0); 
+        }
+
+        // 隐藏详情浮层 (返回主页功能)
+        function closeDetail() {
+            overlay.classList.remove('is-active');
+            document.body.style.overflow = ''; // 恢复主页滚动
+            
+            // 停止播放视频
+            const videos = mediaContainer.querySelectorAll('video');
+            videos.forEach(video => video.pause());
+        }
+
+        // 将 closeDetail 函数绑定到返回链接
+        document.querySelector('.back-link').addEventListener('click', closeDetail);
+    </script>
+</body>
+</html>
